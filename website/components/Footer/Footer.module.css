@@ -1,0 +1,117 @@
+.footer {
+    background-color: var(--text-main);
+    color: white;
+    padding: 4rem 0 3rem;
+    margin-top: auto;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+}
+
+.column {
+    /* Enhanced Staggered animation */
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+        transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    will-change: opacity, transform;
+}
+
+.column.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.column h3 {
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary-light);
+    position: relative;
+    display: inline-block;
+}
+
+/* Animated underline on h3 */
+.column h3::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.4s ease;
+}
+
+.column:hover h3::after {
+    width: 100%;
+}
+
+.link {
+    display: block;
+    margin-bottom: 0.75rem;
+    color: rgba(255, 255, 255, 0.7);
+    transition: color 0.3s ease, transform 0.3s ease;
+    position: relative;
+    padding-left: 0;
+}
+
+.link:hover {
+    color: white;
+    transform: translateX(4px);
+}
+
+/* Arrow indicator on hover */
+a.link::before {
+    content: '→';
+    position: absolute;
+    left: -20px;
+    opacity: 0;
+    transition: opacity 0.3s ease, left 0.3s ease;
+}
+
+a.link:hover::before {
+    opacity: 1;
+    left: -16px;
+}
+
+.socials {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.socialIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.socialIcon:hover {
+    background: var(--primary);
+    transform: scale(1.1) translateY(-2px);
+}
+
+.copyright {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+    /* Animation */
+    opacity: 0;
+    transition: opacity 0.8s ease 0.4s;
+}
+
+.copyright.visible {
+    opacity: 1;
+}

@@ -1,0 +1,58 @@
+.wizard {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.steps {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+}
+
+.step {
+    color: #ccc;
+    font-weight: 600;
+    position: relative;
+}
+
+.step.active {
+    color: var(--primary);
+}
+
+.step.completed {
+    color: var(--primary);
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+}
+
+.btnBack {
+    background: transparent;
+    color: var(--text-light);
+    border: 1px solid #ddd;
+    padding: 0.5rem 1.5rem;
+    border-radius: 4px;
+}
+
+.btnNext {
+    background: var(--primary);
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 4px;
+}
+
+.btnNext:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
